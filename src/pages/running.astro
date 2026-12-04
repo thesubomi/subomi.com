@@ -8,11 +8,32 @@ import { Image } from "astro:assets";
 import photo1 from "../assets/running/01.jpg";
 import photo2 from "../assets/running/02.jpg";
 import photo4 from "../assets/running/04.jpg";
+import photo5 from "../assets/running/05.jpg";
+import photo6 from "../assets/running/06.jpg";
+import photo7 from "../assets/running/07.jpg";
 
-const photos = [
-  { src: photo2, alt: "Ọláṣùbòmí mid-race at the Warszawska Dycha, bib 33018, the crowd blurred behind him in the sun." },
-  { src: photo1, alt: "Ọláṣùbòmí running the Warszawska Dycha in black Nike kit, headband and red-lensed glasses, with other runners behind him." },
-  { src: photo4, alt: "A finisher medal engraved Olasubomi Archibong, 00:51:20, held up against the sun in Warsaw." },
+// One entry per race, newest first.
+const races = [
+  {
+    month: "November 2026",
+    name: "Bieg Niepodległości 10k🇵🇱",
+    time: "54:08",
+    photos: [
+      { src: photo5, alt: "Ọláṣùbòmí running Bieg Niepodległości in Warsaw, bib 3431, in the white race shirt, white cap, headphones and red-lensed glasses." },
+      { src: photo6, alt: "Ọláṣùbòmí biting his Bieg Niepodległości finisher medal, its red and white ribbon round his neck." },
+      { src: photo7, alt: "Ọláṣùbòmí smiling in a selfie, holding up the bronze Bieg Niepodległości medal with the Polish eagle." },
+    ],
+  },
+  {
+    month: "September 2026",
+    name: "Nice to Fit You (10km)",
+    time: "51:20",
+    photos: [
+      { src: photo2, alt: "Ọláṣùbòmí mid-race at the Warszawska Dycha, bib 33018, the crowd blurred behind him in the sun." },
+      { src: photo1, alt: "Ọláṣùbòmí running the Warszawska Dycha in black Nike kit, headband and red-lensed glasses, with other runners behind him." },
+      { src: photo4, alt: "A finisher medal engraved Olasubomi Archibong, 00:51:20, held up against the sun in Warsaw." },
+    ],
+  },
 ];
 ---
 <Base title="Running" description="Ọláṣùbòmí Archibong's running, synced from Strava.">
@@ -21,18 +42,20 @@ const photos = [
     <p class="page-lede">Synced from Strava.<br />The numbers update automatically after each run.</p>
   </section>
 
-  <figure class="run-gallery-wrap section-tight">
-    <figcaption class="run-caption">
-      <span>[ September 2026 ]</span>
-      <span>Nice to Fit You (10km)</span>
-      <span>Time: 51:20</span>
-    </figcaption>
-    <div class="run-gallery" role="group" aria-label="Photos from runs">
-      {photos.map((p, i) => (
-        <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 80vw, 33vw" loading={i === 0 ? "eager" : "lazy"} />
-      ))}
-    </div>
-  </figure>
+  {races.map((race, r) => (
+    <figure class="run-gallery-wrap section-tight">
+      <figcaption class="run-caption">
+        <span>[ {race.month} ]</span>
+        <span>{race.name}</span>
+        <span>Time: {race.time}</span>
+      </figcaption>
+      <div class="run-gallery" role="group" aria-label={`Photos from ${race.name}`}>
+        {race.photos.map((p, i) => (
+          <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 80vw, 33vw" loading={r === 0 && i === 0 ? "eager" : "lazy"} />
+        ))}
+      </div>
+    </figure>
+  ))}
 
   <section class="section-tight">
     <RunStats />

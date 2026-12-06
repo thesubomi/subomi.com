@@ -260,6 +260,9 @@ html { scroll-behavior: smooth; }
 .book-title { font-size: var(--t-body); }
 .book-author, .book-subtitle { font-size: var(--t-label); color: var(--ink-muted); }
 .book-feature .book { flex-direction: row; align-items: flex-end; gap: 24px; }
+/* Two or more books in a feature row sit side by side, cover above caption */
+.book-feature:has(.book + .book) { display: flex; flex-wrap: wrap; gap: 40px 48px; }
+.book-feature:has(.book + .book) .book { flex-direction: column; align-items: flex-start; gap: 16px; width: 220px; }
 .book-feature .book-cover { width: 220px; flex: none; }
 .book-large .book-title { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.025em; }
 .book-large .book-author { font-size: var(--t-body); color: var(--ink); margin-top: 6px; }
@@ -268,6 +271,9 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) {
   .book-feature .book { flex-direction: column; align-items: flex-start; gap: 14px; }
   .book-feature .book-cover { width: 60%; }
+  .book-feature:has(.book + .book) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .book-feature:has(.book + .book) .book { width: auto; }
+  .book-feature:has(.book + .book) .book-cover { width: 100%; }
   .book-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
 }
 .book-shelf .book-cover { aspect-ratio: 2 / 3; object-fit: cover; }

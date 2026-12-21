@@ -284,6 +284,17 @@ html { scroll-behavior: smooth; }
 .run-caption span:first-child { margin-bottom: 4px; }
 .run-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .run-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.run-more { margin-top: 16px; }
+.run-more summary { display: inline-block; list-style: none; cursor: pointer; padding: 4px 0; }
+.run-more summary::-webkit-details-marker { display: none; }
+.run-more summary::before { content: "→ "; }
+.run-more summary:hover { color: var(--ink-muted); }
+.run-more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.run-more[open] summary::before { content: "← "; }
+.run-more-close, .run-more[open] .run-more-open { display: none; }
+.run-more[open] .run-more-close { display: inline; }
+.run-more[open] summary { margin-bottom: 16px; }
+.run-gallery-more img { aspect-ratio: 3 / 2; }
 @media (max-width: 760px) {
   .run-gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter, 16px)); padding-right: var(--gutter, 16px); }
   .run-gallery img { scroll-snap-align: start; }

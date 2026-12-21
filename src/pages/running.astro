@@ -14,8 +14,15 @@ import photo7 from "../assets/running/07.jpg";
 import photo8 from "../assets/running/08.jpg";
 import photo9 from "../assets/running/09.jpg";
 import photo10 from "../assets/running/10.jpg";
+import photo11 from "../assets/running/11.jpg";
+import photo12 from "../assets/running/12.jpg";
+import photo13 from "../assets/running/13.jpg";
+import photo14 from "../assets/running/14.jpg";
+import photo15 from "../assets/running/15.jpg";
+import photo16 from "../assets/running/16.jpg";
 
-// One entry per race, newest first.
+// One entry per race, newest first. `more` holds extra photos shown behind "See more"
+// (landscape, shown uncropped).
 const races = [
   {
     month: "December 2026",
@@ -25,6 +32,14 @@ const races = [
       { src: photo8, alt: "Ọláṣùbòmí running through the streets of Pisa in the rain, bib 4966, in a black Nike jacket, white headband, headphones and red-lensed glasses." },
       { src: photo9, alt: "Ọláṣùbòmí crossing a bridge mid-race in Pisa, bib 4966, other runners behind him." },
       { src: photo10, alt: "The bronze La Pisanina Mezza Maratona 2026 finisher medal, with the Leaning Tower and the kilometres round its rim, on a gold foil blanket." },
+    ],
+    more: [
+      { src: photo11, alt: "Ọláṣùbòmí running past the Leaning Tower of Pisa in the rain, among a crowd of runners on a wet road." },
+      { src: photo12, alt: "Ọláṣùbòmí running along the Arno in Pisa, bib 4966, with the church of Santa Maria della Spina behind him." },
+      { src: photo13, alt: "Ọláṣùbòmí leading a group of runners across a steel footbridge over the river, bib 4966." },
+      { src: photo14, alt: "Another view of Ọláṣùbòmí crossing the steel footbridge with runners close behind." },
+      { src: photo15, alt: "Ọláṣùbòmí running in the rain beside the river, Santa Maria della Spina and orange Pisa buildings behind the pack." },
+      { src: photo16, alt: "A close shot of Ọláṣùbòmí mid-race in a black Nike jacket, headband, headphones and red-lensed glasses, bib 4966." },
     ],
   },
   {
@@ -67,6 +82,19 @@ const races = [
           <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 80vw, 33vw" loading={r === 0 && i === 0 ? "eager" : "lazy"} />
         ))}
       </div>
+      {race.more && race.more.length > 0 && (
+        <details class="run-more">
+          <summary class="label">
+            <span class="run-more-open">See more ({race.more.length})</span>
+            <span class="run-more-close">See less</span>
+          </summary>
+          <div class="run-gallery run-gallery-more" role="group" aria-label={`More photos from ${race.name}`}>
+            {race.more.map((p) => (
+              <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 80vw, 33vw" loading="lazy" />
+            ))}
+          </div>
+        </details>
+      )}
     </figure>
   ))}
 
